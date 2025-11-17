@@ -1,0 +1,89 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Build
+      run: make
+
+    - name: Test
+      run: ./build/bin/show-time-calculator --help
+
+    - name: Upload Linux Binary
+      uses: actions/upload-artifact@v3
+      with:
+        name: show-time-calculator-linux
+        path: build/bin/show-time-calculator
+
+  build-windows:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install MinGW
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y mingw-w64 g++-mingw-w64-x86-64
+
+    - name: Cross-compile for Windows
+      run: make -f Makefile.windows
+
+    - name: Upload Windows Binary
+      uses: actions/upload-artifact@v3
+      with:
+        name: show-time-calculator-windows
+        path: build-windows/bin/show-time-calculator.exe
+
+  build-windows-native:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup MSYS2
+      uses: msys2/setup-msys2@v2
+      with:
+        msystem: MINGW64
+        update: true
+        install: >-
+          mingw-w64-x86_64-gcc
+          make
+
+    - name: Build with MSYS2
+      shell: msys2 {0}
+      run: make
+
+    - name: Test
+      shell: msys2 {0}
+      run: ./build/bin/show-time-calculator.exe --help
+
+    - name: Upload Windows Binary (Native)
+      uses: actions/upload-artifact@v3
+      with:
+        name: show-time-calculator-windows-native
+        path: build/bin/show-time-calculator.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Build
+      run: make
+
+    - name: Test
+      run: ./build/bin/show-time-calculator --help
+
+    - name: Upload macOS Binary
+      uses: actions/upload-artifact@v3
+      with:
+        name: show-time-calculator-macos
+        path: build/bin/show-time-calculator

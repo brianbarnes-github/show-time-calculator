@@ -1,0 +1,103 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    SHOW TIME CALCULATOR - BUILD OPTIONS                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🐧 LINUX / WSL / macOS                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Quick Build:
+    $ make
+    $ ./build/bin/show-time-calculator ./abc-files
+
+  With Tests (requires CMake):
+    $ mkdir build && cd build
+    $ cmake ..
+    $ make
+    $ ./run-tests
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🪟 WINDOWS - Option 1: Build on Windows (RECOMMENDED)                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Requirements:
+    - MSYS2 (download from https://www.msys2.org/)
+
+  Steps:
+    1. Open "MSYS2 MinGW 64-bit" terminal
+    2. Install tools: pacman -S mingw-w64-x86_64-gcc make
+    3. Navigate to project
+    4. Build: make
+    5. Run: ./build/bin/show-time-calculator.exe
+
+  Alternative: Double-click build-windows.bat
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🪟 WINDOWS - Option 2: Cross-Compile from Linux/WSL                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Requirements:
+    - Linux or WSL
+    - MinGW: sudo apt-get install mingw-w64 g++-mingw-w64-x86-64
+
+  Steps:
+    $ ./cross-compile-windows.sh
+    
+    OR
+    
+    $ make -f Makefile.windows
+
+  Output: build-windows/bin/show-time-calculator.exe
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🪟 WINDOWS - Option 3: Visual Studio                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Requirements:
+    - Visual Studio 2019+ with C++ Desktop Development
+
+  Steps:
+    1. File → Open → CMake...
+    2. Select CMakeLists.txt
+    3. Build → Build All
+    4. Output: out/build/x64-Release/show-time-calculator.exe
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🤖 AUTOMATED - GitHub Actions                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  Steps:
+    1. Push code to GitHub
+    2. Actions run automatically
+    3. Download executables from Actions → Artifacts
+
+  Builds for: Linux, Windows (2 methods), macOS
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ USAGE EXAMPLES                                                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  Linux/macOS:
+    $ ./build/bin/show-time-calculator ./abc-files
+    $ ./build/bin/show-time-calculator ./abc-files --pad 5 --intro 10 --verbose
+
+  Windows:
+    > show-time-calculator.exe .\abc-files
+    > show-time-calculator.exe .\abc-files --pad 5 --intro 10 --verbose
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║ DOCUMENTATION                                                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+  README.md                  - Main documentation
+  WINDOWS_BUILD_SUMMARY.md   - Windows build guide (detailed)
+  BUILD_WINDOWS.md           - All Windows build options
+  QUICK_START.md             - Quick reference guide
+  claude.md                  - Architecture documentation
+
